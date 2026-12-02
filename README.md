@@ -42,6 +42,21 @@ theorems plus new glue: a three-wire star restricting to every tensor, the price
 matrix-world `asymptoticRank`. `#print axioms HubLean.Result3.result3` prints
 `[propext, Classical.choice, Quot.sound]`.
 
+## Prior work
+
+The bound is not new. It is Theorem 1.1 of Yilin Liu, *A uniform exponent bound for asymptotic
+tensor rank*, hexagon:2611.00972 (24 Nov 2026), which proves R̃(T) ≤ d^(ω_F/√3) for three-tensors
+with local ranks at most d over any field, answering a question of Alman and Li. Alman, Michałek
+and Vassilevska Williams (hexagon:2611.01211) have since improved the exponent to below 1.195.
+Both build on OpenAI's *Euclidean geometry in the asymptotic spectrum of tensors* and its Lean
+library (`openai/math`), which this repository uses.
+
+What this repository adds is a machine-checked proof of the cubic case at ω = 9/4. Its geometric
+step differs from Liu's. Liu passes to a Euclidean comparison triangle and uses the Lang–Schroeder
+extension theorem, a weighted Fermat-point duality and Kirszbraun's theorem. Here the hub is the
+incenter, reached by two geodesic insertions inside the CAT(0) space and bounded directly from the
+CN inequality. Liu's weighted (unequal local rank) results and corollaries are not formalized.
+
 ## Build
 
     lake exe cache get && lake build
